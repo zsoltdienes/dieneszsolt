@@ -1,2 +1,2 @@
 # dieneszsolt
-Személyes weboldalam.
+Saját személyes weboldalam.
