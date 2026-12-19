@@ -1,11 +1,395 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hu">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dienes Zsolt</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dienes Zsolt - online önéletrajz</title>
+  <meta name="description" content="Dienes Zsolt informatikus online önéletrajza: szakmai tapasztalat, tanulmányok és személyes érdeklődés.">
+  <meta name="keywords" content="Dienes Zsolt, önéletrajz, informatikus, szoftvertesztelés, tesztautomatizálás, oktatás">
+  <meta name="author" content="Dienes Zsolt">
+  <meta name="robots" content="index, follow">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Dienes Zsolt - online önéletrajz">
+  <meta property="og:description" content="Dienes Zsolt informatikus online önéletrajza.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zsoltdienes.github.io/dieneszsolt/">
+  <meta property="og:image" content="https://zsoltdienes.github.io/dieneszsolt/img/dienes_zsolt_profile_2026.jpg">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dienes Zsolt - online önéletrajz">
+  <meta name="twitter:description" content="Dienes Zsolt informatikus online önéletrajza.">
+  <meta name="twitter:image" content="https://zsoltdienes.github.io/dieneszsolt/img/dienes_zsolt_profile_2026.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&amp;family=Roboto:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.ico" sizes="48x48">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <style>
+    :root {
+      --pink: #ffbffd;
+      --muted: #a0a0a0;
+      --line: 1px solid #e5e5e5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #14161a;
+      color: #e8e8e8;
+      font: 1.125rem/1.6 Roboto, system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    .site-header, main, footer {
+      max-width: 46.5rem;
+      margin: auto;
+      padding: 1.25rem;
+    }
+
+    header {
+      background: var(--pink);
+      color: #14161a;
+    }
+
+    .site-header, nav, footer {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .site-logo {
+      width: 14rem;
+      max-width: 100%;
+      filter: grayscale(1) contrast(2);
+    }
+
+    nav, h1, h2, .book-caption {
+      font-family: Montserrat, Arial, sans-serif;
+      text-transform: uppercase;
+    }
+
+    nav {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: .5rem 1rem;
+      font-size: .9rem;
+    }
+
+    nav a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    nav a:hover { text-decoration: underline; }
+    nav a[aria-current] { font-weight: 700; }
+
+    main { padding-block: 2.5rem; }
+    section { scroll-margin-top: 1rem; }
+
+    h1 {
+      margin: 2.5rem 0 1.65rem;
+      padding-bottom: .35rem;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      border-bottom: var(--line);
+    }
+
+    h2 {
+      margin: 1.75rem 0 .5rem;
+      font-size: 1.25rem;
+      line-height: 1.3;
+    }
+
+    p { margin: 0 0 1rem; }
+    ul { padding-left: 1.25rem; }
+    li + li { margin-top: .35rem; }
+    li::marker, a { color: var(--pink); }
+    a:hover { text-decoration: none; }
+
+    .row, .columns {
+      display: grid;
+      grid-template-columns: min(40%, 260px) 1fr;
+      align-items: center;
+      gap: 1.5rem;
+      margin-block: 1.5rem;
+    }
+
+    .col-text p:last-child { margin: 0; }
+    .columns { grid-template-columns: 1fr 1fr; }
+    img { display: block; height: auto; }
+    .single-photo { width: 100%; border: var(--line); }
+
+    .download {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .6rem 1rem;
+      border-radius: .5rem;
+      background: var(--pink);
+      color: #14161a;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .download:not(.btn-play)::before {
+      content: "";
+      width: 1em;
+      height: 1em;
+      flex: none;
+      background: url('img/download.png') center / contain no-repeat;
+      filter: brightness(0);
+    }
+
+    .download:hover { background: #ffdbfe; }
+    .book-grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: stretch; }
+    figure { margin: 0; }
+    .book-grid figure, .book-caption { display: flex; flex-direction: column; }
+    .book-cover-link { overflow: hidden; }
+    .book-caption { flex: 1; gap: .6rem; padding-top: 1rem; line-height: 1.35; }
+    .book-caption small { color: var(--muted); text-transform: none; }
+    .book-download { margin-top: auto; align-self: start; font: 600 1rem Roboto, sans-serif; text-transform: none; }
+
+    .game-shot {
+      position: relative;
+      overflow: hidden;
+      margin: 2.5rem 0 1.25rem;
+    }
+
+    .game-shot h2 {
+      position: absolute;
+      inset: auto 1px 1px;
+      margin: 0;
+      padding: 3rem 1.25rem 1rem;
+      background: linear-gradient(transparent, #000d);
+      color: white;
+      font-size: clamp(1rem, 4vw, 1.7rem);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      .book-cover-link img { transition: transform .3s; }
+      .book-cover-link:hover img { transform: scale(1.04); }
+    }
+
+    footer {
+      flex-wrap: wrap;
+      color: var(--muted);
+      border-top: var(--line);
+      font-size: 1rem;
+      min-height: 8rem;
+      padding-right: 8rem;
+      background: url('img/apes_together_strong.png') right center / 7rem auto no-repeat,
+                  linear-gradient(#14161af5, #14161af5), url('img/bg.png') center / cover;
+    }
+
+    @media (max-width: 42rem) {
+      .site-header { flex-direction: column; }
+      nav { justify-content: center; }
+      .book-grid, .row { grid-template-columns: 1fr; }
+      .book-grid { gap: 2.5rem; justify-items: center; }
+      .book-grid figure { max-width: 21rem; }
+      .col-image { width: min(70%, 260px); }
+      main { padding-block: 1rem 2rem; }
+    }
+
+    @media (max-width: 30rem) {
+      .columns { grid-template-columns: 1fr; }
+      footer { flex-direction: column; align-items: start; gap: .4rem; }
+    }
+  </style>
 </head>
 <body>
-  <h1>hamarosan...</h1>
+
+  <header>
+    <div class="site-header">
+      <img src="img/dienes-zsolt-logo.svg" alt="Dienes Zsolt" class="site-logo">
+      <nav>
+        <a href="#bemutatkozas">Bemutatkozás</a>
+        <a href="#magamrol">Magamról</a>
+        <a href="#szakmai-tapasztalat">Szakmai tapasztalat</a>
+        <a href="#munkahelyek-tanfolyamok-iskolak">Munkahelyek, tanulmányok</a>
+        <a href="#maganelet-hobbik">Hobbi projektek</a>
+      </nav>
+    </div>
+  </header>
+<main>
+<section id="bemutatkozas">
+  <h1>Dienes Zsolt</h1>
+  <div class="row">
+    <div class="col-image">
+      <img src="img/dienes_zsolt_profile_2026.jpg" alt="Dienes Zsolt" class="single-photo">
+    </div>
+    <div class="col-text">
+      <p>Dienes Zsolt vagyok, végzettségemet tekintve informatikus.</p>
+      <p>Ez pedig az online önéletrajzom.</p>
+    </div>
+  </div>
+</section>
+
+<section id="magamrol">
+  <h1>Magamról</h1>
+  <p>1979-ben születtem Debrecenben, agrármérnök szülők gyermekeként. Talán lehettem volna én is agrármérnök, de mivel a '80-as években előbb a játéktermekbe, majd az otthonokba is betört a videojáték-láz, a '90-es években pedig hozzáférhetővé vált az internet, erre igazából esélyem se volt.</p>
+  <p>2013-ban született meg Anna nevű kislányom, aki néhány éve rávett, hogy tartsunk hüllőt, úgyhogy most már egy leopárd gekkónk is van (Nokedli most már teljes nyugalommal elücsörög a kezünkben is).</p>
+  <div class="columns">
+    <div><img src="img/nokedli.jpg" alt="Nokedli, a leopárd gekkó" class="single-photo family-photo"></div>
+    <div><img src="img/anna_es_api_2025.jpg" alt="Anna és Api, 2025" class="single-photo family-photo"></div>
+  </div>
+  <p>Szabadidőmben szeretek olvasni, leginkább sci-fit és drámát (kedvenceim Jeff VanderMeer-től a <i>Déli Végek trilógia</i>, Daniel Kraus-tól a <i>Bálnahullás</i>, valamint Isaac Asimov-tól az <i>Én, a robot</i>), valamint játszani, moziba járni, és legózni, amivel már tele van a lakás. Továbbá imádom a LAIKA stúdió animációs alkotásait (<i>Coraline, Paranorman, Wildwood</i>, stb) és a <i>Majmok bolygója</i> filmeket. Az összeset.</p>
+</section>
+
+<section id="szakmai-tapasztalat">
+  <h1>Szakmai tapasztalat</h1>
+  <p>A 25+ éves informatikusi pályámat Debrecenben kezdtem, majd Budapesten folytattam. Ezen negyed évszázad alatt az alábbi területekkel foglalkoztam:</p>
+  <ul>
+    <li>szoftveres minőségbiztosítás</li>
+    <li>tesztautomatizálás</li>
+    <li>grafikus</li>
+    <li>webszerkesztés</li>
+    <li>oktatás</li>
+    <li>PC szervizelés</li>
+  </ul>
+  <p><strong>További területek:</strong> szoftverfejlesztési módszertanok ismerete, AI elmélet és használat, video vágás/szerkesztés.</p>
+  <p>15+ éves szoftveres minőségbiztosítási gyakorlatommal, oktatói részvételemmel és számos tesztelői oklevelemmel természetesen ezt tekintem elsődleges kompetenciaterületemnek, melyről 2026-ban saját könyvet jelentettem meg magánkiadásban <i>A tökéletes a jó ellensége - szoftvertesztelés agilis emberekkel és <s>állítólag</s> intelligens gépekkel</i> címmel.</p>
+  <div class="row">
+    <div class="col-image">
+      <img src="img/a_tokeletes_a_jo_ellensege.jpg" alt="A tökéletes a jó ellensége című könyv borítója" class="single-photo family-photo">
+    </div>
+    <div class="col-text">
+      <p>A könyvből ≈40 oldalas részlet az alábbi linken letölthető:</p>
+      <a href="download/a_tokeletes_a_jo_ellensege_minta.pdf" class="download">Könyvrészlet letöltése (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<section id="munkahelyek-tanfolyamok-iskolak">
+  <h1>Munkahelyek, tanfolyamok, iskolák</h1>
+  <div>
+    <div>
+      <h2>Munkakörök és munkahelyeim</h2>
+      <ul>
+        <li>2014-2027: QA Engineer, Test Automation Engineer, Senior QA Engineer (GRAPHISOFT)</li>
+        <li>2022-2023: Oktató, részmunkaidős/főállás mellett (Masterfield Training Center)</li>
+        <li>2012-2014: Software Tester (ITware Kft.)</li>
+        <li>2011-2012: Software Test Engineer (Netpincer.hu)</li>
+        <li>2007-2011: Graphic Designer, Front-end Developer (HRP Hungary Kft)</li>
+        <li>2006-2007: Webgrafikus (Docler cégcsoport)</li>
+        <li>2004-2005: PC szervizes (Electro World)</li>
+        <li>2002-2003: ECDL oktató (DRMKK)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Tanfolyami oklevelek</h2>
+      <ul>
+        <li>2026: AI Fundamentals (DataCamp), GitHub Copilot (Microsoft), Google Cloud Certified Generative AI Leader (Google), Apply AI at Work (OpenAI)</li>
+        <li>2023: ISTQB Agile Tester, Python Programming Full Course (RUANDER)</li>
+        <li>2021: ISTQB Test Automation Engineer</li>
+        <li>2018: ISTQB Advanced Level Test Manager, ISTQB Full Advanced Certificate</li>
+        <li>2017: ISTQB Advanced Level Technical Test Analyst</li>
+        <li>2013: ISTQB Foundation Level, ISTQB Advanced Level Test Analyst</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Tanulmányok, képesítések</h2>
+      <ul>
+        <li>2027-től: ???</li>
+        <li>1997-2002: Informatikus diploma, biztonságszervező szakirány (Gábor Dénes Főiskola)</li>
+        <li>1996: Számítástechnikai műszerész (OKJ)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="maganelet-hobbik">
+  <h1>Hobbi projektek</h1>
+  <h2>Kaland, Játék, Kockázat</h2>
+  <p>Az alábbi <strong>"lapozgatós" játékkönyveket</strong> a kislányomnak készítettem (készült belőlük egy-egy nyomtatott példány is), melyek mindegyike valamilyen aktuális kedvencre; egy gyerekkori könyvre, egy filmre, vagy éppen egy sorozatra reflektál. 100%-ban saját szöveggel és rajzokkal.</p>
+  <div class="columns book-grid">
+    <figure>
+      <a class="book-cover-link" href="download/pici_maci_eltunese_2018.pdf" title="Pici maci eltűnése PDF megnyitása">
+        <img src="img/pici_maci_eltunese.jpg" alt="Pici maci eltűnése című lapozgatós könyv borítója" class="single-photo family-photo">
+      </a>
+      <figcaption class="book-caption">
+        <strong>Pici maci eltűnése</strong>
+        <small>2018 · A "Jóéjtpuszi mindenkinek!" című mesekönyv alapján</small>
+        <a class="download book-download" href="download/pici_maci_eltunese_2018.pdf">PDF letöltése</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a class="book-cover-link" href="download/gyilkos_robotok_ejszakaja_2021.pdf" title="Gyilkos robotok éjszakája PDF megnyitása">
+        <img src="img/gyilkos_robotok_ejszakaja.jpg" alt="Gyilkos robotok éjszakája című lapozgatós könyv borítója" class="single-photo family-photo">
+      </a>
+      <figcaption class="book-caption">
+        <strong>Gyilkos robotok éjszakája</strong>
+        <small>2021 · A "Five Nights at Freddy's" videojáték és film alapján</small>
+        <a class="download book-download" href="download/gyilkos_robotok_ejszakaja_2021.pdf">PDF letöltése</a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a class="book-cover-link" href="download/stranger_things_tukorvilag_2023.pdf" title="Stranger Things - Tükörvilág PDF megnyitása">
+        <img src="img/stranger_things_tukorvilag.jpg" alt="Stranger Things - Tükörvilág című lapozgatós könyv borítója" class="single-photo family-photo">
+      </a>
+      <figcaption class="book-caption">
+        <strong>Stranger Things - Tükörvilág</strong>
+        <small>2023 · A "Stranger Things" sorozat alapján</small>
+        <a class="download book-download" href="download/stranger_things_tukorvilag_2023.pdf">PDF letöltése</a>
+      </figcaption>
+    </figure>
+  </div>
+  <p>Mindhárom PDF-ben élő linkek mutatnak az egyes fejezetekre, vagyis nem kell lapozgatni, elég csupán kattintani. Jó játékot kívánok! <span role="img" aria-label="mosoly">🙂</span></p>
+
+  <div class="game-shot">
+    <h2>Csip-csup csodák: a videojáték</h2>
+    <img src="img/csip_csup_csodak_fomenu.jpg" alt="A Csip-csup csodák videojáték főmenüje" class="single-photo family-photo" width="2206" height="1210">
+  </div>
+  <p>A <i>Csip-csup csodák</i> egy japán animesorozat volt az 1980-as évek első felében, melynek történeteit Alf Prøysen norvég író Teskjekjerringa („A teáskanál-hölgy”) című mesekönyvei ihlették. Én nagyon szerettem ezt a sorozatot, úgyhogy a modern LLM képgenerálási és kódolási képességét felhasználva csináltam hozzá egy kis webes kalandjátékot, amely az alábbi linken kétféle grafikai megjelenítéssel (rajzfilm és retro) kipróbálható, végigjátszható:</p>
+  <a class="download btn-play" href="https://zsoltdienes.github.io/csipcsupcsodak/">Játék indítása</a>
+</section>
+
+</main>
+<footer id="copyright">
+  <strong>kapcsolat</strong>
+  <a href="mailto:zsolt.dienes@gmail.com">e-mail</a>
+  <a href="https://www.linkedin.com/in/dieneszs/">linkedin</a>
+  <span>© 2026 - <span id="current-year"></span></span>
+</footer>
+
+<script>
+  function highlightSection() {
+    const target = location.hash || "#bemutatkozas";
+    for (const link of document.querySelectorAll("nav a")) {
+      if (link.hash === target) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  highlightSection();
+  window.addEventListener("hashchange", highlightSection);
+
+  const currentYear = new Date().getFullYear();
+  document.getElementById("current-year").textContent = currentYear;
+
+  document.querySelectorAll("[data-copy-entry]").forEach((link) => {
+    link.addEventListener("click", async (event) => {
+      if (!navigator.clipboard?.writeText) return;
+
+      event.preventDefault();
+      const originalLabel = link.textContent;
+
+      try {
+        await navigator.clipboard.writeText(link.href);
+        link.textContent = "hivatkozás másolva";
+        window.setTimeout(() => {
+          link.textContent = originalLabel;
+        }, 1500);
+      } catch {
+        window.location.assign(link.href);
+      }
+    });
+  });
+
+  const linkedEntry = document.getElementById(window.location.hash.slice(1));
+  if (linkedEntry instanceof HTMLDetailsElement) {
+    linkedEntry.open = true;
+  }
+</script>
 </body>
 </html>
