@@ -1,4 +1,4 @@
-const GAME_VERSION = '0.8 (beta)';
+const GAME_VERSION = '1.0';
 
 const menuScreen = document.querySelector('#menu-screen');
 const continueButton = document.querySelector('#continue-button');
@@ -100,6 +100,7 @@ const storyText = {
     burrowSize: 'Itt talán most nem volna jó ötlet átváltozni…',
     paprikaFirst: 'Kalán, mi ez a nagy sírás-rívás?',
     paprikaAfterPetrezselyem: 'Szegény gyermek, remélem hamarosan meglesz a cumija.',
+    paprikaPacifier: 'Add már oda a cumit annak a gyermeknek, szétmegy a fejem a sok sírástól!',
     paprikaKey: 'Tessék Kalán, itt a pajta kulcsa. Bár nem tudom, mit keresne ott egy cumi…',
     paprikaEnd: 'Ez nem zene, Kalán! Ez zaj és üvöltözés! Förtelmes!',
     petrezselyemFirst: 'Jajj Kalán néni, Csöpp elveszítette a cumiját! Tetszene nekünk segíteni megkeresni?',
@@ -108,6 +109,7 @@ const storyText = {
     petrezselyemEnd: 'Nagyon köszönjük a segítséget Kalán néni!',
     csoppCry: 'OOOO-ÁÁÁÁÁÁÁÁ…', csoppHappy: 'Gügy gyügy gügy…',
     liliBefore: 'Én nem láttam semmilyen cumit Kalán néni, de ha látok egyet, azonnal szólok!',
+    liliPacifier: 'Nahát, Kalán néni! Sikerült megszerezni a Cumit? Tessék odaadni Csöppnek!',
     liliLetter: 'Gratulálok Kalán néni, nagyon ügyes volt! Egyébként mielőtt eljöttem, láttam a postást, hogy valamit bedobott Kalán néni postaládájába…',
     kleoBefore: 'Nyaú, jó napot, Kalán néni! Ha esetleg eltűnt egy hal a hűtőből, az nem én voltam!',
     kleoTip: 'Nyaú, én nem láttam a cumit Kalán néni. De ha adhatok egy tippet, a kutyák egész ügyesek abban, hogy szaglás alapján tárgyakat keressenek.',
@@ -125,7 +127,7 @@ const storyText = {
     cheese: 'Nahát, egy darab sajt! Csak nem az egerek ólálkodtak erre? Lehet, hogy a cumiról is tudnak valamit?',
     needMini: 'Ehhez az egérlyukhoz össze kell mennem.',
     needCheeseMini: 'Inkább nem másznék be ebbe az egérlyukba...',
-    bjornFirst: 'Jó napot Kalán néni? Hogy ezt a cumit keresi? Bocsánat, mi ezt a pajtában találtuk, de tessék nyugodtan elvinni!',
+    bjornFirst: 'Jó napot, Kalán néni! Hogy ezt a cumit keresi? Bocsánat, mi ezt a pajtában találtuk, de tessék nyugodtan elvinni!',
     bjornAfter: 'Érezze nálunk otthon magát, Kalán néni! Csak itt bent ne tessék naggyá változni!',
     miceAfterPacifier: 'Örülünk, hogy meglátogatott bennünket Kalán néni! Jöjjön máskor is, mindig szeretettel várjuk!',
     egermamaGreeting: 'Á, Kalán néni! Örülök, hogy látom!',
@@ -142,6 +144,7 @@ const storyText = {
     burrowSize: 'This may not be a good place to change back…',
     paprikaFirst: 'Mrs. Pepper Pot, what is all this commotion about?',
     paprikaAfterPetrezselyem: 'Poor child. I hope her pacifier turns up soon.',
+    paprikaPacifier: 'Give that child her pacifier already! All that crying is giving me a splitting headache!',
     paprikaKey: 'Here is the barn key, Mrs. Pepper Pot. Though I don’t know what a pacifier would be doing there…',
     paprikaEnd: 'I don’t like this music, Mrs. Pepper Pot. It’s too loud…',
     petrezselyemFirst: 'Oh, Mrs. Pepper Pot, little Csopp lost her pacifier! Would you help us look for it?',
@@ -150,6 +153,7 @@ const storyText = {
     petrezselyemEnd: 'Thank you so much for your help, Mrs. Pepper Pot!',
     csoppCry: 'WAAAAA…', csoppHappy: 'Goo-goo goo…',
     liliBefore: 'I haven’t seen any pacifier, Mrs. Pepper Pot, but I’ll tell you if I do!',
+    liliPacifier: 'Wow, Mrs. Pepper Pot! Did you find the pacifier? Please give it to Csopp!',
     liliLetter: 'Congratulations, Mrs. Pepper Pot! You did a great job. Before I left, I saw the postman put something in your mailbox…',
     kleoBefore: 'Meow, good day, Mrs. Pepper Pot! If a fish has gone missing from the fridge, it wasn’t me!',
     kleoTip: 'Meow, I haven’t seen the pacifier. But dogs are very good at tracking things by smell.',
@@ -184,6 +188,7 @@ const storyText = {
     burrowSize: 'ここで元の大きさに戻るのはやめておこう…',
     paprikaFirst: 'スプーンおばさん、何の騒ぎですか？',
     paprikaAfterPetrezselyem: 'かわいそうに。おしゃぶりが早く見つかるといいね。',
+    paprikaPacifier: '早くあの子におしゃぶりを渡してやってくれ！泣き声で頭が割れそうだよ！',
     paprikaKey: '納屋の鍵ですよ。おしゃぶりが納屋にあるとは思えませんが…',
     paprikaEnd: 'この音楽は大きすぎて好きじゃないよ。',
     petrezselyemFirst: 'チョップがおしゃぶりをなくしたの。探すのを手伝ってくれませんか？',
@@ -192,6 +197,7 @@ const storyText = {
     petrezselyemEnd: '助けてくれて本当にありがとう！',
     csoppCry: 'うわーん…', csoppHappy: 'あーうー…',
     liliBefore: 'おしゃぶりは見ていません。見つけたらすぐ知らせます！',
+    liliPacifier: 'わあ、スプーンおばさん！おしゃぶりが見つかったんですか？チョップに渡してあげてください！',
     liliLetter: 'おめでとうございます！帰る前に郵便屋さんが郵便受けに何か入れるのを見ました…',
     kleoBefore: 'ニャー、冷蔵庫の魚がなくなっても、私じゃありませんよ！',
     kleoTip: 'おしゃぶりは見ていません。でも犬は匂いを追うのが得意ですよ。',
@@ -522,9 +528,6 @@ function collidesAt(x, y, xInset, yInset, movingDown = false, movingHorizontally
     top: footY - 5 * worldObjectScale,
     bottom: footY + 3 * worldObjectScale,
   };
-  const petrezselyemRect = sceneNumber === 3
-    ? activeScene.querySelector('.petrezselyem-character')?.getBoundingClientRect()
-    : null;
   for (const obstacle of activeScene.querySelectorAll(collisionSelector)) {
     if (sceneNumber === mouseHomeScene && obstacle.matches('.bjorn-character, .egermama-character, .pink-pacifier')) continue;
     if (obstacle.hidden) continue;
@@ -538,12 +541,20 @@ function collidesAt(x, y, xInset, yInset, movingDown = false, movingHorizontally
     const isSceneFourDog = sceneNumber === 4 && obstacle.matches('.gomboc-character');
     const isFestivalCharacter = obstacle.matches('.festival-csopp, .festival-petrezselyem, .festival-lili, .festival-kleo, .festival-gomboc, .festival-paprika');
     const isSceneThreeCharacter = isPetrezselyem || isCsopp;
-    const deepBehindThreshold = isCat || isCsopp ? rect.height * 0.4 : 4 * worldObjectScale;
+    const deepBehindThreshold = 4 * worldObjectScale;
     const clearance = 14 * worldObjectScale;
-    if (sceneNumber === 3 && movingUp && isCsopp && petrezselyemRect && footX > petrezselyemRect.right && currentFootY < rect.bottom - clearance && footY < rect.bottom - clearance) continue;
-    // Overlap is intentional while Kalán is behind the actor/object, including side-to-side movement.
-    if (movingDown && footY < rect.bottom - (isFestivalCharacter || isSceneFourDog || isCat || isPetrezselyem ? clearance : isCsopp ? 8 * worldObjectScale : deepBehindThreshold)) continue;
-    if (movingHorizontally && footY < rect.bottom - (isFestivalCharacter || isSceneFourDog ? clearance : deepBehindThreshold)) continue;
+    if (isCsopp || isCat) {
+      // Use the same foot boundary in every direction. After resizing, allow retreat to the nearer edge.
+      const back = rect.bottom - (isCat ? clearance : 8 * worldObjectScale);
+      const front = rect.bottom + (footY - playerBox.top);
+      if (footY < back || footY >= front) continue;
+      const middle = (back + front) / 2;
+      if ((movingUp && currentFootY <= middle) || (movingDown && currentFootY > middle)) continue;
+    } else {
+      // Overlap is intentional while Kalán is behind the actor/object, including side-to-side movement.
+      if (movingDown && footY < rect.bottom - (isFestivalCharacter || isSceneFourDog || isPetrezselyem ? clearance : deepBehindThreshold)) continue;
+      if (movingHorizontally && footY < rect.bottom - (isFestivalCharacter || isSceneFourDog ? clearance : deepBehindThreshold)) continue;
+    }
     const isItem = obstacle.matches('.collectible-flower, .cheese-piece, .rural-mailbox, .pink-pacifier, .barn-padlock');
     const obstacleBox = isItem
       ? { left: rect.left + rect.width * 0.2, right: rect.right - rect.width * 0.2, top: rect.top + rect.height * 0.2, bottom: rect.bottom }
@@ -946,6 +957,7 @@ function talkTo(key) {
     case 'paprika':
     case 'festivalPaprika':
       if (gaveCumiToCsopp) return story('paprikaEnd');
+      if (gotCumi) return story('paprikaPacifier');
       if (needKey) {
         const message = story('paprikaKey');
         gotKey = true;
@@ -992,6 +1004,7 @@ function talkTo(key) {
 
     case 'lili':
     case 'festivalLili':
+      if (gotCumi && !gaveCumiToCsopp) return story('liliPacifier');
       if (gaveCumiToCsopp && !letterHasArrived) {
         const message = story('liliLetter');
         letterHasArrived = true;
