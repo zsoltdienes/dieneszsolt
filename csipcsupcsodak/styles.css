@@ -27,7 +27,8 @@ button { font: inherit; }
 .screen { width: min(1080px, 100%); min-height: min(720px, calc(100vh - 68px)); position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: #1d302b; box-shadow: 0 28px 90px rgba(121, 70, 82, .22); }
 [hidden] { display: none !important; }
 .menu-screen { display: grid; align-items: center; isolation: isolate; height: min(720px, calc(100vh - 68px)); }
-.menu-art { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: #cbdc91 url("assets/webp/main-menu.webp") right center / cover no-repeat; }
+.app-shell { --menu-landscape: url("assets/webp/main-menu.webp"); }
+.menu-art { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: #cbdc91 var(--menu-landscape) right center / cover no-repeat; }
 .menu-art::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255, 242, 218, .78) 0%, rgba(255, 242, 218, .60) 39%, rgba(255, 242, 218, .04) 72%); }
 .menu-art > .sun, .menu-art > .hill, .menu-art > .menu-grass { display: none; }
 .sun { position: absolute; width: 118px; height: 118px; border-radius: 50%; right: 17%; top: 16%; background: #efdfa0; box-shadow: 0 0 70px #efdfa055; }
@@ -92,8 +93,8 @@ h1 { margin: 0; color: #713d50; font-family: 'Baloo 2', 'Trebuchet MS', sans-ser
 .world-track.sliding { transition: left .38s ease; }
 .world-track.no-scene-transition { transition: none; }
 .world-scene { position: relative; flex: 0 0 11.111111%; height: 100%; background-color: #a7c968; background-position: center; background-size: contain; background-repeat: no-repeat; }
-.retro .menu-art { background-image: url("assets/webp/main-menu_16bit.webp"); }
-.retro .menu-art, .retro .world-scene, .retro img { image-rendering: pixelated; }
+.app-shell.retro { --menu-landscape: url("assets/webp/main-menu_16bit.webp"); }
+.retro .menu-art, .retro .settings-screen, .retro .world-scene, .retro img { image-rendering: pixelated; }
 .world-sky { display: none; position: absolute; inset: 0 0 47%; overflow: hidden; background: linear-gradient(#92d2ed, #eaf0c0); }
 .cloud { position: absolute; width: 86px; height: 21px; border-radius: 30px; background: #fff9e9e8; }.cloud::before,.cloud::after { content: ''; position: absolute; bottom: 5px; border-radius: 50%; background: inherit; }.cloud::before { width: 34px; height: 34px; left: 15px; }.cloud::after { width: 27px; height: 27px; left: 40px; }
 .cloud-one { top: 18%; left: 19%; }.cloud-two { top: 29%; right: 20%; transform: scale(.7); opacity: .8; }
@@ -304,26 +305,54 @@ h1 { margin: 0; color: #713d50; font-family: 'Baloo 2', 'Trebuchet MS', sans-ser
 .game-footer { position: relative; min-height: 124px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 24px 34px; color: #8a6870; font-size: 9px; }.game-footer > span:first-child { position: absolute; left: 24px; bottom: 12px; }.game-footer kbd { display: inline-grid; place-items: center; min-width: 17px; height: 18px; margin-right: 3px; border: 1px solid #e5b8c4; border-radius: 3px; color: #714758; background: #fff0f2; font: inherit; }.interaction-message { color: #75485a; font-family: 'Baloo 2', 'Trebuchet MS', sans-serif; font-size: 40px; font-weight: 600; line-height: 1.1; text-align: center; width: 100%; transform: translateY(-36px); }
 @media (max-width: 600px) { .app-shell { padding: 12px; }.screen,.game-screen { min-height: calc(100vh - 24px); }.menu-screen { height: calc(100vh - 24px); }.menu-content { padding: 22px 28px; transform: translateY(-6px); }.menu-screen .menu-button { height: 46px; }.menu-buttons { gap: 6px; }.menu-note { margin-top: 20px; }.sun { right: 10%; top: 12%; width: 80px; height: 80px; }.world-frame { padding: 12px; }.world { min-height: 300px; }.game-footer { min-height: 150px; padding: 12px 13px 34px; font-size: 7px; letter-spacing: .06em; }.game-footer > span:first-child { left: 13px; bottom: 8px; }.game-footer kbd { min-width: 14px; height: 16px; }.interaction-message { font-size: 40px; text-align: center; }.brand-divider { margin: 0 5px; } }
 
-.settings-screen { display: grid; align-items: center; justify-items: center; background: #fff5e9; }
-#settings-screen { overflow-y: auto; }
-#settings-screen .settings-content { padding: clamp(16px, 4vh, 40px) clamp(16px, 5vw, 48px); }
+.settings-screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  height: min(720px, calc(100dvh - 68px));
+  overflow-y: auto;
+  padding: clamp(14px, 4vh, 38px) clamp(14px, 5vw, 64px);
+  background: linear-gradient(90deg, #fff2dad9, #fff2da55), var(--menu-landscape) right center / cover no-repeat #fff2da;
+}
 .codex-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 18px; background: #f7d9e4; }
 .codex-image { display: block; width: auto; max-width: 100%; max-height: min(620px, calc(100vh - 150px)); object-fit: contain; border-radius: 5px; box-shadow: 0 8px 26px rgba(90, 43, 58, .2); }
 .codex-back { width: min(420px, 100%); justify-content: center; flex: 0 0 auto; }
-.settings-content { width: min(520px, 100%); padding: clamp(32px, 7vw, 72px); }
-.settings-content h2 { margin: 0 0 32px; color: #713d50; font-family: 'Baloo 2', 'Trebuchet MS', sans-serif; font-size: clamp(32px, 4vw, 44px); line-height: 1; }
-.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 58px; border-bottom: 1px solid #ead8cf; color: #75485a; }
-.setting-label { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .1em; }
-.setting-control { min-width: 125px; padding: 10px 14px; border: 1px solid #e99bb1; border-radius: 7px; color: #6b394b; background: #fff0f2; font: inherit; text-align: center; cursor: pointer; }
+.settings-content {
+  width: min(560px, 100%);
+  padding: clamp(16px, 3.5vh, 34px) clamp(14px, 3vw, 36px);
+  border: 3px solid #fffaf0;
+  border-radius: 28px;
+  background: #fff8eaf2;
+  box-shadow: 0 0 0 2px #d68a93, 0 7px 0 #ca808e, 0 15px 28px #713d5033;
+  overflow-wrap: anywhere;
+}
+.settings-content h2 {
+  display: flex;
+  align-items: center;
+  gap: .38em;
+  margin: 0 0 18px;
+  color: #713d50;
+  font: 800 clamp(24px, 5vw, 42px)/1.1 'Baloo 2', 'Trebuchet MS', sans-serif;
+  text-shadow: 0 3px #ffc4cc;
+}
+.settings-content h2::before {
+  content: '';
+  flex: 0 0 1.15em;
+  height: 1.25em;
+  background: url("assets/webp/meadow-flower.webp") center / contain no-repeat;
+}
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 56px; border-bottom: 1px dashed #dfb1a5; color: #75485a; }
+.setting-label, .settings-back, .extra-link { font: 700 16px/1.25 'Baloo 2', 'Trebuchet MS', sans-serif; letter-spacing: .02em; }
+.setting-control { width: min(145px, 48%); flex-shrink: 0; padding: 9px 4px; border: 1px solid #e99bb1; border-radius: 12px; color: #6b394b; background: #fff0f2; font: inherit; font-weight: 700; text-align: center; cursor: pointer; }
+.sound-toggle[aria-pressed="true"] { background: #def1c9; border-color: #92b477; color: #345635; }
 .setting-control:focus-visible, .settings-back:focus-visible { outline: 2px solid #ad6077; outline-offset: 3px; }
-.settings-back { margin-top: 32px; width: 100%; justify-content: center; }
+.settings-back { margin-top: 22px; width: 100%; justify-content: center; text-align: center; border-radius: 14px; box-shadow: 0 4px #ce798d; }
 #game-title { white-space: pre-line; }
 #game-title:lang(ja) { font-size: clamp(34px, 4vw, 46px); }
-.credits-content h2 { margin-bottom: 26px; }
-.credits-intro { margin: 0 0 32px; color: #785b50; font-size: 16px; line-height: 1.65; }
-.credits-line { margin: 15px 0; color: #75485a; font-size: 14px; line-height: 1.55; }
+.credits-intro { margin: 0 0 16px; padding-bottom: 14px; border-bottom: 2px dashed #dfb1a5; color: #785b50; font-size: 16px; line-height: 1.5; }
+.credits-line { margin: 12px 0 0; padding-left: 18px; position: relative; color: #67394b; font-size: 14px; line-height: 1.5; }
+.credits-line::before { content: ''; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; background: #dd7993; border-radius: 50%; }
 #credits-story { font-weight: 700; }
-.credits-line + .settings-back { margin-top: 28px; }
 .menu-button:not(:disabled) { cursor: pointer; }
 .game-footer { min-height: 60px; padding: 0 24px 8px; }
 .interaction-message { transform: none; }
@@ -344,22 +373,23 @@ h1 { margin: 0; color: #713d50; font-family: 'Baloo 2', 'Trebuchet MS', sans-ser
 }
 .game-footer > span:first-child { position: static; left: auto; bottom: auto; }
 .movement-help { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 22px 0 0; color: #8a6870; font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .1em; line-height: 1.6; }
-.movement-row { display: flex; align-items: center; gap: 12px; }
+.movement-row { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
 .space-help { gap: 8px; }
 .space-help kbd { display: inline-grid; place-items: center; flex: 0 0 21px; width: 21px; height: 21px; border: 1px solid #e5b8c4; border-radius: 3px; color: #714758; background: #fff0f2; font: inherit; font-size: 14px; letter-spacing: 0; }
 .movement-keys { display: inline-flex; flex: 0 0 auto; }
 .movement-keys kbd { display: inline-grid; place-items: center; min-width: 20px; height: 21px; margin-right: 3px; border: 1px solid #e5b8c4; border-radius: 3px; color: #714758; background: #fff0f2; font: inherit; }
-@media (max-width: 600px) {
-  .movement-row { flex-wrap: wrap; row-gap: 6px; }
-}
 .interaction-help { display: inline-flex; align-items: center; gap: 5px; }
-.interaction-help { gap: 0; }
-.settings-content { width: min(572px, 100%); }
-.settings-content { width: min(630px, 100%); }
-.interaction-help { gap: 5px; }
+@media (max-height: 620px) {
+  .settings-screen { padding-block: 14px; }
+  .settings-content { padding-block: 14px 19px; }
+  .settings-content h2 { margin-bottom: 10px; }
+  .setting-row { min-height: 50px; }
+  .movement-help, .settings-back { margin-top: 14px; }
+}
 .interaction-help kbd { display: inline-grid; place-items: center; min-width: 20px; height: 21px; border: 1px solid #e5b8c4; border-radius: 3px; color: #714758; background: #fff0f2; font: inherit; letter-spacing: 0; }
 .extras-list { display: grid; gap: 14px; }
-.extra-link { display: flex; align-items: center; gap: 18px; min-height: 72px; padding: 12px 16px; border: 1px solid #e99bb1; border-radius: 7px; color: #6b394b; background: rgba(255, 229, 236, .7); font-size: 14px; line-height: 1.45; text-decoration: none; transition: background .15s ease, transform .15s ease; }
+.extra-link { display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 12px 16px; border: 1px solid #e99bb1; border-radius: 14px; color: #6b394b; background: #ffeaf0; box-shadow: 0 3px #e6a5ae; text-decoration: none; transition: background .15s ease, transform .15s ease; }
+.extra-link::after { content: '↗'; margin-left: auto; font-size: 20px; }
 .extra-link:hover { background: #ffe1e9; transform: translateY(-1px); }
 .extra-link:focus-visible { outline: 2px solid #ad6077; outline-offset: 3px; }
 .extra-icon { flex: 0 0 42px; width: 42px; height: 38px; }
@@ -367,9 +397,9 @@ h1 { margin: 0; color: #713d50; font-family: 'Baloo 2', 'Trebuchet MS', sans-ser
 .youtube-icon path { fill: white; }
 .comic-icon path:first-child { fill: #f5c2d0; stroke: #75485a; stroke-width: 2; stroke-linejoin: round; }
 .comic-icon path:last-child { fill: none; stroke: #75485a; stroke-width: 1.5; stroke-linecap: round; }
-.extras-content .settings-back { margin-top: 28px; }
 @media (max-width: 600px) {
-  .extra-link { gap: 12px; padding: 10px 12px; font-size: 12px; }
+  .extra-link { gap: 8px; padding: 10px; font-size: 14px; }
+  .setting-label, .settings-back { font-size: 14px; }
 }
 .game-footer { height: var(--footer-height); min-height: 0; padding: 8px 24px; align-items: center; overflow: auto; }
 .interaction-message { font-size: clamp(16px, min(3cqw, 4cqh), 32px); }
@@ -408,14 +438,29 @@ h1 { margin: 0; color: #713d50; font-family: 'Baloo 2', 'Trebuchet MS', sans-ser
 html:has(#rotate-phone[open]) { overflow: hidden; }
 
 .app-shell.phone { min-height: 100dvh; padding: 4px; }
-.phone .menu-screen { height: calc(100dvh - 8px); min-height: 0; overflow-y: auto; }
+.phone .menu-screen, .phone .settings-screen { height: calc(100dvh - 8px); min-height: 0; overflow-y: auto; }
 .phone .menu-content { padding: 8px 4vw; transform: none; }
 .phone .menu-content #game-title { font-size: min(6vw, 11dvh); }
 .phone .subtitle, .phone .menu-note { margin: 4px 0; }
 .phone .menu-buttons { grid-template-columns: 1fr 1fr; width: min(440px, 100%); }
 .phone .menu-button { height: 44px; padding: 0 10px; font-size: 14px; }
 
-.retro .menu-screen {
+.retro .settings-content {
+  background: #fff0ce;
+  border: 4px solid var(--plum);
+  border-radius: 0;
+  box-shadow: inset 5px 5px #fffbea, inset -5px -5px #d99872, 5px 6px #48293999;
+}
+.retro .settings-content h2::before { background-image: url("assets/webp/meadow-flower_16bit.webp"); }
+.retro .settings-content :is(h2, .setting-label, .setting-control, .menu-button, .extra-link) {
+  font-family: 'Meadow Pixel', 'MS Gothic', monospace;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.retro .settings-content :is(.setting-control, kbd, .credits-line::before) { border-radius: 0; border-color: var(--plum); }
+.retro .settings-content .setting-control { border-width: 2px; box-shadow: 2px 2px var(--plum); }
+.retro .settings-content :is(.credits-line, .credits-intro) { font-family: 'DM Mono', monospace; }
+.retro .menu-screen, .retro .settings-screen {
   --plum: #482939;
   container-type: inline-size;
   overflow-y: auto;
@@ -434,7 +479,7 @@ html:has(#rotate-phone[open]) { overflow: hidden; }
   letter-spacing: 0;
   color: var(--plum);
 }
-.retro .menu-screen :is(#game-title, .intro-title) {
+.retro .menu-screen :is(#game-title, .intro-title), .retro .settings-content h2 {
   --edge: clamp(1px, .045em, 4px);
   --back: calc(-1 * var(--edge));
   font-size: min(7cqw, 80px);
@@ -445,7 +490,8 @@ html:has(#rotate-phone[open]) { overflow: hidden; }
     var(--back) var(--edge) var(--plum), var(--edge) var(--edge) var(--plum),
     0 .1em #bc4948, var(--back) .14em var(--plum), var(--edge) .14em var(--plum);
 }
-.retro .menu-screen :is(#game-title, .intro-title):lang(ja) { font-weight: 900; }
+.retro .settings-content h2 { font-size: clamp(22px, 5cqw, 36px); }
+.retro .menu-screen :is(#game-title, .intro-title):lang(ja), .retro .settings-content h2:lang(ja) { font-weight: 900; }
 .retro .intro-prompt {
   font-size: clamp(12px, 2cqw, 20px);
   line-height: 1.7;
@@ -467,7 +513,7 @@ html:has(#rotate-phone[open]) { overflow: hidden; }
   clip-path: polygon(33% 0, 67% 0, 67% 33%, 100% 33%, 100% 67%, 67% 67%, 67% 100%, 33% 100%, 33% 67%, 0 67%, 0 33%, 33% 33%);
 }
 .retro .menu-buttons { gap: 14px; width: min(300px, 100%); }
-.retro .menu-screen .menu-button {
+.retro .menu-screen .menu-button, .retro .settings-content :is(.settings-back, .extra-link) {
   --face: #fff0c9;
   --shade: #d99872;
   position: relative;
@@ -484,8 +530,10 @@ html:has(#rotate-phone[open]) { overflow: hidden; }
   transition: none;
   transform: none;
 }
-.retro .menu-screen .primary { --face: #ffab99; --shade: #d25b65; }
-.retro .menu-screen .menu-button:is(:hover, :focus-visible) {
+.retro .settings-content :is(.settings-back, .extra-link) { height: auto; min-height: 46px; padding: 10px; font-size: clamp(14px, 3cqw, 18px); color: var(--plum); }
+.retro .menu-screen .primary, .retro .settings-content .settings-back { --face: #ffab99; --shade: #d25b65; }
+.retro .menu-screen .menu-button:is(:hover, :focus-visible),
+.retro .settings-content :is(.settings-back, .extra-link):is(:hover, :focus-visible) {
   --face: #ffe477;
   --shade: #ed9739;
   outline: none;
